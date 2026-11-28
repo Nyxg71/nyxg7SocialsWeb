@@ -1,1 +1,269 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝑲𝑨𝑰𝑹𝑶 | Socials</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 20% 20%, #5865f2 0, transparent 40%),
+    radial-gradient(circle at 80% 80%, #292d54 0, transparent 45%),
+    #101116;
+  overflow-x: hidden;
+}
+
+.card {
+  width: min(390px, 90%);
+  padding: 35px 25px;
+  text-align: center;
+  background: rgba(20, 21, 31, 0.88);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  box-shadow: 0 20px 70px #0008;
+  backdrop-filter: blur(15px);
+}
+
+.avatar {
+  width: 105px;
+  height: 105px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#5865f2,#25294d);
+  border: 3px solid #7983ff;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 32px;
+  letter-spacing: 2px;
+}
+
+.bio {
+  color: #aeb3c7;
+  margin: 10px 0 25px;
+  font-size: 14px;
+}
+
+.links {
+  display: grid;
+  gap: 12px;
+}
+
+.links a, .links button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ffffff18;
+  border-radius: 11px;
+  background: #5865f2;
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.links a:hover, .links button:hover {
+  background: #7480ff;
+  transform: translateY(-2px);
+}
+
+.music {
+  margin-top: 25px;
+  padding: 17px;
+  border-radius: 13px;
+  background: #ffffff0b;
+}
+
+.music h3 {
+  margin-bottom: 10px;
+}
+
+#trackName {
+  color: #b9beff;
+  font-size: 13px;
+  margin-bottom: 13px;
+  overflow-wrap: anywhere;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.controls button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: white;
+  background: #5865f2;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #7480ff;
+}
+
+footer {
+  margin-top: 25px;
+  color: #777d91;
+  font-size: 11px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+  <div class="avatar">K</div>
+
+  <h1>𝑲𝑨𝑰𝑹𝑶</h1>
+  <p class="bio">17+ • lowkey • unbothered</p>
+
+  <div class="links">
+    <a href="https://www.tiktok.com/@tvxnzy7" target="_self">
+      TikTok
+    </a>
+
+    <a href="https://www.twitch.tv/tayzyxn" target="_self">
+      Twitch
+    </a>
+
+    <button onclick="copyDiscord()">
+      Discord: nyxg7
+    </button>
+  </div>
+
+  <section class="music">
+    <h3>🎵 Music Player</h3>
+    <p id="trackName">Music OFF</p>
+
+    <div class="controls">
+      <button onclick="toggleMusic()">Music ON / OFF</button>
+      <button onclick="previousTrack()">Previous</button>
+      <button onclick="nextTrack()">Next</button>
+      <button onclick="toggleShuffle()">Shuffle</button>
+    </div>
+  </section>
+
+  <footer>© 2026 KAIRO SOCIALS</footer>
+
+</main>
+
+<script>
+function copyDiscord() {
+  navigator.clipboard.writeText("nyxg7")
+    .then(() => alert("Discord username copied: nyxg7"))
+    .catch(() => alert("Discord username: nyxg7"));
+}
+
+const tracks = [
+  {
+    name: "Tap Tap",
+    file: "music/Tap Tap (feat. Ily5 & ZDot Geek) [official music video].mp3"
+  },
+  {
+    name: "Century",
+    file: "music/EsDeeKid - Century  Lyrics.mp3"
+  },
+  {
+    name: "SICKO MODE",
+    file: "music/Travis Scott - SICKO MODE (Lyrics) ft. Drake.mp3"
+  }
+];
+
+let currentTrack = 0;
+let enabled = false;
+let shuffle = false;
+let hourlyTimer = null;
+
+const audio = new Audio();
+audio.volume = 0.5;
+
+function loadTrack(index) {
+  currentTrack = index;
+  audio.src = tracks[currentTrack].file;
+  document.getElementById("trackName").textContent =
+    "Now playing: " + tracks[currentTrack].name;
+}
+
+function playTrack() {
+  loadTrack(currentTrack);
+  audio.play().catch(() => {
+    document.getElementById("trackName").textContent =
+      "Click Music ON to play";
+  });
+}
+
+function nextTrack() {
+  if (shuffle) {
+    let next;
+    do {
+      next = Math.floor(Math.random() * tracks.length);
+    } while (tracks.length > 1 && next === currentTrack);
+    currentTrack = next;
+  } else {
+    currentTrack = (currentTrack + 1) % tracks.length;
+  }
+
+  if (enabled) playTrack();
+}
+
+function previousTrack() {
+  currentTrack =
+    (currentTrack - 1 + tracks.length) % tracks.length;
+
+  if (enabled) playTrack();
+}
+
+function toggleMusic() {
+  enabled = !enabled;
+
+  if (enabled) {
+    playTrack();
+
+    hourlyTimer = setInterval(() => {
+      nextTrack();
+    }, 60 * 60 * 1000);
+  } else {
+    audio.pause();
+    clearInterval(hourlyTimer);
+    document.getElementById("trackName").textContent =
+      "Music OFF";
+  }
+}
+
+function toggleShuffle() {
+  shuffle = !shuffle;
+  document.getElementById("trackName").textContent =
+    shuffle ? "Shuffle ON" : "Shuffle OFF";
+}
+
+audio.addEventListener("ended", () => {
+  if (enabled) nextTrack();
+});
+</script>
+
+</body>
+</html>
